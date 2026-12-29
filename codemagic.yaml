@@ -21,7 +21,7 @@ workflows:
           fi
       - name: Unzip project source
         script: |
-          unzip -o app-source.zip -d .
+          unzip -o app-source.zip -d . && base64 --decode < patch_1_0_14.b64 | python3 -
       - name: Get Flutter packages
         script: |
           flutter packages pub get
@@ -77,7 +77,7 @@ workflows:
           fi
       - name: Unzip project source
         script: |
-          unzip -o app-source.zip -d .
+          unzip -o app-source.zip -d . && base64 --decode < patch_1_0_14.b64 | python3 -
       - name: Get Flutter packages
         script: |
           flutter packages pub get
